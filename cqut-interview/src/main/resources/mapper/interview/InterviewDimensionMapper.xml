@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.interview.mapper.InterviewDimensionMapper">
+    
+    <resultMap type="InterviewDimension" id="InterviewDimensionResult">
+        <result property="id"    column="id"    />
+        <result property="positionId"    column="position_id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="weight"    column="weight"    />
+        <result property="sort"    column="sort"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectInterviewDimensionVo">
+        select id, position_id, name, description, weight, sort, status, create_by, create_time, update_by, update_time, remark from interview_dimension
+    </sql>
+
+    <select id="selectInterviewDimensionList" parameterType="InterviewDimension" resultMap="InterviewDimensionResult">
+        <include refid="selectInterviewDimensionVo"/>
+        <where>  
+            <if test="positionId != null "> and position_id = #{positionId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="weight != null "> and weight = #{weight}</if>
+            <if test="sort != null "> and sort = #{sort}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectInterviewDimensionById" parameterType="Long" resultMap="InterviewDimensionResult">
+        <include refid="selectInterviewDimensionVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectByPositionId" resultMap="InterviewDimensionResult">
+        select * from interview_dimension where status = '0' order by sort;
+    </select>
+
+    <select id="selectByRecordId" resultMap="InterviewDimensionResult">
+        SELECT
+            d.*
+        FROM
+            interview_record r
+                LEFT JOIN interview_dimension d ON r.position_id = d.position_id
+        WHERE
+            r.id = #{recordId}
+    </select>
+
+    <insert id="insertInterviewDimension" parameterType="InterviewDimension" useGeneratedKeys="true" keyProperty="id">
+        insert into interview_dimension
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="positionId != null">position_id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="weight != null">weight,</if>
+            <if test="sort != null">sort,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="positionId != null">#{positionId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="weight != null">#{weight},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateInterviewDimension" parameterType="InterviewDimension">
+        update interview_dimension
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="positionId != null">position_id = #{positionId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteInterviewDimensionById" parameterType="Long">
+        delete from interview_dimension where id = #{id}
+    </delete>
+
+    <delete id="deleteInterviewDimensionByIds" parameterType="String">
+        delete from interview_dimension where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

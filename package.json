@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "babel-loader": "^8.2.2",
+    "vue-loader": "^15.9.8"
+  },
+  "dependencies": {
+    "core-js": "^2.6.12"
+  }
+}
